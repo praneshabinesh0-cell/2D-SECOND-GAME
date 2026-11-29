@@ -847,15 +847,16 @@ canvas {
     }
   }
 
+  function addCameraShake(amount, duration) {
+    cameraShake.amount = Math.max(cameraShake.amount, amount);
+    cameraShake.duration = Math.max(cameraShake.duration, duration);
+  }
+
   function updateShockwave(delta) {
     if (!shockwave) {
       return;
     }
 
-    function addCameraShake(amount, duration) {
-      cameraShake.amount = Math.max(cameraShake.amount, amount);
-      cameraShake.duration = Math.max(cameraShake.duration, duration);
-    }
     shockwave.age += delta;
     if (shockwave.age >= 0.8) {
       shockwave = null;
